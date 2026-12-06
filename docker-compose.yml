@@ -1,0 +1,14 @@
+services:
+  backend:
+    build: ./backend
+    container_name: lab-agent-backend
+    network_mode: host
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend/.env:/app/.env
+      - ./backend/uploads:/app/uploads
+      - ./backend/model-cache:/root/.cache/huggingface
+      - ./backend/models:/app/models
+      - ./backend/data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,37 @@
+# ---------- 机密 ----------
+.env
+.env.*
+!.env.example
+# Vite 的 VITE_* 变量会打进前端包，本身不是机密，保留这两个空配置便于直接启动
+!frontend/.env.development
+!frontend/.env.production
+
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ---------- Node / 前端 ----------
+node_modules/
+dist/
+dist.zip
+
+# ---------- 运行期产物（可重建） ----------
+backend/uploads/
+backend/data/chroma/
+backend/models/*
+!backend/models/README.md
+
+# ---------- 部署包 ----------
+deploy/
+*.zip
+
+# ---------- 本地临时脚本（不属于项目源码） ----------
+push-to-github.ps1
+
+# ---------- IDE / 系统 ----------
+.idea/
+.DS_Store
+Thumbs.db
