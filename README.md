@@ -112,13 +112,6 @@ RAG 需要本地模型，约 180MB，不随仓库分发。下载 `BAAI/bge-small
 
 `.env` 已在 `.gitignore` 中，不会进入版本库。
 
-## 说明与后续计划
-
-- 预约冲突目前靠“先查后插”，高并发下存在双写风险，计划用数据库唯一约束 + Redis 分布式锁加固
-- 对话历史由前端整段回传，计划改为 Redis 存会话、服务端做上下文裁剪
-- 知识库检索结果、用户鉴权信息可加 Redis 缓存以降低 MySQL 与 embedding 的压力
-- 目前没有自动化测试，计划补 pytest + GitHub Actions
-
 ## License
 
 未声明，如需开源协议可自行补充（MIT / Apache-2.0）。
